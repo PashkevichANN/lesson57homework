@@ -1,10 +1,10 @@
 #include "logic.h"
 
-bool is_it_diagonal_matrix(int matrix[SIZE][SIZE], int row, int colomn) {
+bool is_it_diagonal_matrix(int matrix[SIZE][SIZE], int size ) {
 
-	for (int i = 0; i < row; i++) {
+	for (int i = 0; i < size; i++) {
 
-		for (int j = 0; j < colomn; j++) {
+		for (int j = 0; j < size; j++) {
 
 			if (matrix[i][i] == 0) {
 				return false;

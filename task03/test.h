@@ -1,6 +1,6 @@
 #include "logic.h"
 
-void test(int matrix[SIZE][SIZE], int row, int colomn, bool expected,
+void test(int matrix[SIZE][SIZE], int size, bool expected,
 	string test_name);
 
 void run_all_test();
