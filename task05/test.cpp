@@ -1,8 +1,9 @@
 #include "test.h"
+#include "logic.h"
 
-void test(int matrix[SIZE][SIZE], int row, int colomn, bool expected,
+void test(int matrix[SIZE][SIZE], int size, bool expected,
 	string test_name) {
-	int actual = is_it_triangular_matrix(matrix, row, colomn);
+	int actual = is_it_triangular_matrix(matrix, size);
 
 	string msg = test_name + " --> ";
 	msg += (actual == expected ? "PASS" : "FAIL");
@@ -10,65 +11,74 @@ void test(int matrix[SIZE][SIZE], int row, int colomn, bool expected,
 }
 
 void test01() {
-	const int ROW = 3;
-	const int COLUMN = 4;
+	
 	int matrix[SIZE][SIZE]{
-	{1, 0, 0, 0},
-	{2, 2, 0, 0},
-	{3, 2, 3, 0}
+	{1, 3, 4},
+	{0, 2, 6},
+	{0, 0, 3}
 	};
 
 	bool expected = true;
-	test(matrix, ROW, COLUMN, expected, "test 01");
+	test(matrix, SIZE, expected, "test 01");
 
 }
 
 void test02() {
-	const int ROW = 3;
-	const int COLUMN = 4;
+	
 	int matrix[SIZE][SIZE]{
-	{1, 6, 3, 8},
-	{0, 2, 0, 0},
-	{0, 0, 3, 0}
+	{1, 0, 3},
+	{0, 2, 0},
+	{0, 0, 3}
 	};
 
 	bool expected = false;
-	test(matrix, ROW, COLUMN, expected, "test 02");
+	test(matrix, SIZE, expected, "test 02");
 }
 
 void test03() {
-	const int ROW = 3;
-	const int COLUMN = 4;
 	int matrix[SIZE][SIZE]{
-	{0, 0, 0, 0},
-	{0, 0, 0, 0},
-	{0, 0, 0, 0}
+	{0, 0, 0},
+	{0, 0, 0},
+	{0, 0, 0}
 	};
 
 	bool expected = false;
-	test(matrix, ROW, COLUMN, expected, "test 03");
+	test(matrix, SIZE, expected, "test 03");
 }
 
 void test04() {
-	const int ROW = 3;
-	const int COLUMN = 4;
 	int matrix[SIZE][SIZE]{
-	{0, 4, 5, 6},
-	{1, 0, 6, 7},
-	{9, 8, 0, 3}
+	{0, 0, 0},
+	{1, 0, 0},
+	{9, 8, 0}
 	};
 
 	bool expected = false;
-	test(matrix, ROW, COLUMN, expected, "test 04");
+	test(matrix, SIZE, expected, "test 04");
 }
 
 void test05() {
-	const int ROW = 1;
-	const int COLUMN = 1;
-	int matrix[SIZE][SIZE]{ 1 };
+
+	int matrix[SIZE][SIZE]{
+	{1, 0, 0},
+	{4, 2, 0},
+	{6, 4, 3}
+	};
 
 	bool expected = true;
-	test(matrix, ROW, COLUMN, expected, "test 05");
+	test(matrix, SIZE, expected, "test 05");
+
+}
+
+void test06() {
+	int matrix[SIZE][SIZE]{
+	{1, 0, 0},
+	{0, 3, 0},
+	{0, 0, 5}
+	};
+
+	bool expected = false;
+	test(matrix, SIZE, expected, "test 06");
 }
 
 void run_all_test() {
@@ -77,4 +87,5 @@ void run_all_test() {
 	test03();
 	test04();
 	test05();
+	test06();
 }
