@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="lesson57homework/lesson57homework.vcxproj" />
+  <Project Path="task03/task03.vcxproj" />
+</Solution>
