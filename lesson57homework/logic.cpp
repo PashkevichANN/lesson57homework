@@ -1,3 +1,5 @@
+// TASK02
+
 #include "logic.h"
 
 bool is_it_zero_matrix(int matrix[SIZE][SIZE], int row, int colomn) {
